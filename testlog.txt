@@ -1,0 +1,293 @@
+================================== test session starts ==================================
+platform darwin -- Python 3.10.19, pytest-9.0.1, pluggy-1.6.0 -- /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09
+configfile: pyproject.toml
+plugins: anyio-4.12.0, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=strict, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 16 items                                                                      
+
+tests/test_api.py::TestTodoAPI::test_get_todos_success FAILED                     [  6%]
+tests/test_api.py::TestTodoAPI::test_get_todos_pagination FAILED                  [ 12%]
+tests/test_api.py::TestTodoAPI::test_get_todos_by_status FAILED                   [ 18%]
+tests/test_api.py::TestTodoAPI::test_get_todos_by_category FAILED                 [ 25%]
+tests/test_api.py::TestTodoAPI::test_get_todos_by_tags FAILED                     [ 31%]
+tests/test_api.py::TestTodoAPI::test_get_todo_by_id FAILED                        [ 37%]
+tests/test_api.py::TestTodoAPI::test_get_todo_not_found FAILED                    [ 43%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_success FAILED       [ 50%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_pagination FAILED    [ 56%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_by_category FAILED   [ 62%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_by_type_income FAILED [ 68%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_by_type_expense FAILED [ 75%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_by_tags FAILED       [ 81%]
+tests/test_api.py::TestTransactionAPI::test_get_transaction_by_id FAILED          [ 87%]
+tests/test_api.py::TestTransactionAPI::test_get_transaction_not_found FAILED      [ 93%]
+tests/test_api.py::TestTransactionAPI::test_get_transactions_invalid_month_format PASSED [100%]
+
+======================================= FAILURES ========================================
+__________________________ TestTodoAPI.test_get_todos_success ___________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x104412800>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todos_success(self, client, sample_todos):
+        """测试成功查询待办事项列表"""
+        response = client.get("/api/v1/todos")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 200
+E       assert 500 == 200
+
+tests/test_api.py:104: AssertionError
+_________________________ TestTodoAPI.test_get_todos_pagination _________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x104412920>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todos_pagination(self, client, sample_todos):
+        """测试待办事项列表分页查询"""
+        response = client.get("/api/v1/todos?page=1&size=2")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 2
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:116: TypeError
+_________________________ TestTodoAPI.test_get_todos_by_status __________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x104412c80>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todos_by_status(self, client, sample_todos):
+        """测试按状态查询待办事项"""
+        response = client.get("/api/v1/todos?status=todo")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 3
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:125: TypeError
+________________________ TestTodoAPI.test_get_todos_by_category _________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x104412fe0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todos_by_category(self, client, sample_todos):
+        """测试按分类查询待办事项"""
+        response = client.get("/api/v1/todos?category=工作")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 1
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:132: TypeError
+__________________________ TestTodoAPI.test_get_todos_by_tags ___________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x104413340>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todos_by_tags(self, client, sample_todos):
+        """测试按标签查询待办事项"""
+        response = client.get("/api/v1/todos?tags=重要")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 1
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:140: TypeError
+____________________________ TestTodoAPI.test_get_todo_by_id ____________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x1044136a0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_todos = [<cashlog.models.todo.Todo object at 0x10443f700>, <cashlog.models.todo.Todo object at 0x1044a3460>, <cashlog.models.todo.Todo object at 0x1044a3fd0>]
+
+    def test_get_todo_by_id(self, client, sample_todos):
+        """测试按ID查询单个待办事项"""
+        response = client.get(f"/api/v1/todos/{sample_todos[0].id}")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 200
+E       assert 500 == 200
+
+tests/test_api.py:147: AssertionError
+__________________________ TestTodoAPI.test_get_todo_not_found __________________________
+
+self = <tests.test_api.TestTodoAPI object at 0x1044139d0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+
+    def test_get_todo_not_found(self, client):
+        """测试查询不存在的待办事项"""
+        response = client.get("/api/v1/todos/999")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 404
+E       assert 500 == 404
+
+tests/test_api.py:156: AssertionError
+___________________ TestTransactionAPI.test_get_transactions_success ____________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x104413dc0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_success(self, client, sample_transactions):
+        """测试成功查询交易记录列表"""
+        response = client.get("/api/v1/transactions")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 200
+E       assert 500 == 200
+
+tests/test_api.py:167: AssertionError
+__________________ TestTransactionAPI.test_get_transactions_pagination __________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443c160>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_pagination(self, client, sample_transactions):
+        """测试交易记录列表分页查询"""
+        response = client.get("/api/v1/transactions?page=1&size=2")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 2
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:177: TypeError
+_________________ TestTransactionAPI.test_get_transactions_by_category __________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443c4c0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_by_category(self, client, sample_transactions):
+        """测试按分类查询交易记录"""
+        response = client.get("/api/v1/transactions?category=餐饮")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 1
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:185: TypeError
+________________ TestTransactionAPI.test_get_transactions_by_type_income ________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443c820>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_by_type_income(self, client, sample_transactions):
+        """测试按收入类型查询交易记录"""
+        response = client.get("/api/v1/transactions?transaction_type=income")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 1
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:193: TypeError
+_______________ TestTransactionAPI.test_get_transactions_by_type_expense ________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443cb80>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_by_type_expense(self, client, sample_transactions):
+        """测试按支出类型查询交易记录"""
+        response = client.get("/api/v1/transactions?transaction_type=expense")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 2
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:201: TypeError
+___________________ TestTransactionAPI.test_get_transactions_by_tags ____________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443cee0>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transactions_by_tags(self, client, sample_transactions):
+        """测试按标签查询交易记录"""
+        response = client.get("/api/v1/transactions?tags=月度")
+        assert response.status_code == 200
+        data = response.json()
+>       assert len(data["data"]["items"]) == 1
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_api.py:208: TypeError
+_____________________ TestTransactionAPI.test_get_transaction_by_id _____________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443d240>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+sample_transactions = [<cashlog.models.transaction.Transaction object at 0x104728040>, <cashlog.models.transaction.Transaction object at 0x1044a3340>, <cashlog.models.transaction.Transaction object at 0x1044a3ca0>]
+
+    def test_get_transaction_by_id(self, client, sample_transactions):
+        """测试按ID查询单个交易记录"""
+        response = client.get(f"/api/v1/transactions/{sample_transactions[0].id}")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 200
+E       assert 500 == 200
+
+tests/test_api.py:215: AssertionError
+___________________ TestTransactionAPI.test_get_transaction_not_found ___________________
+
+self = <tests.test_api.TestTransactionAPI object at 0x10443d570>
+client = <starlette.testclient.TestClient object at 0x10443ead0>
+
+    def test_get_transaction_not_found(self, client):
+        """测试查询不存在的交易记录"""
+        response = client.get("/api/v1/transactions/999")
+        assert response.status_code == 200
+        data = response.json()
+>       assert data["code"] == 404
+E       assert 500 == 404
+
+tests/test_api.py:224: AssertionError
+=================================== warnings summary ====================================
+src/cashlog/api/schemas.py:8
+  /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/src/cashlog/api/schemas.py:8: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class ApiResponse(BaseModel, Generic[T]):
+
+.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:383
+.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:383
+.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:383
+.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:383
+  /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:383: UserWarning: Valid config keys have changed in V2:
+  * 'schema_extra' has been renamed to 'json_schema_extra'
+    warnings.warn(message, UserWarning)
+
+src/cashlog/api/schemas.py:23
+  /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/src/cashlog/api/schemas.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class PaginationInfo(BaseModel):
+
+src/cashlog/api/schemas.py:45
+  /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/src/cashlog/api/schemas.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class TodoItem(BaseModel):
+
+src/cashlog/api/schemas.py:72
+  /Users/qixin/Documents/PersonalWork/TraeCN-Demo/2025_1201蜜蜂/cash_web_1203/cash_web_09/src/cashlog/api/schemas.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+    class TransactionItem(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ short test summary info ================================
+FAILED tests/test_api.py::TestTodoAPI::test_get_todos_success - assert 500 == 200
+FAILED tests/test_api.py::TestTodoAPI::test_get_todos_pagination - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTodoAPI::test_get_todos_by_status - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTodoAPI::test_get_todos_by_category - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTodoAPI::test_get_todos_by_tags - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTodoAPI::test_get_todo_by_id - assert 500 == 200
+FAILED tests/test_api.py::TestTodoAPI::test_get_todo_not_found - assert 500 == 404
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_success - assert 500 == 200
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_pagination - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_by_category - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_by_type_income - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_by_type_expense - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transactions_by_tags - TypeError: 'NoneType' object is not subscriptable
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transaction_by_id - assert 500 == 200
+FAILED tests/test_api.py::TestTransactionAPI::test_get_transaction_not_found - assert 500 == 404
+======================= 15 failed, 1 passed, 8 warnings in 0.39s ========================
